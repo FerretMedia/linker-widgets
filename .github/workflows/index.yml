@@ -21,11 +21,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-        with:
-          node-version: 24
-      - run: npm ci --ignore-scripts
-      - run: npm run check
       - name: Write the index
         run: |
           for folder in widgets/*/; do
@@ -39,3 +34,10 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           commit=$(git commit-tree "$tree" -m "Index of $GITHUB_SHA")
           git push --force origin "$commit:refs/heads/index"
+      # After the index, so one widget a stricter checker refuses doesn't hold up
+      # the others: Linker checks each one again itself.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm run check

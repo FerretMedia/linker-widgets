@@ -3079,8 +3079,9 @@ var SLOT = /\{([^{}]*)\}/g;
 function validateHookUrl(url) {
   let parsed;
   try {
-    parsed = new URL(url.replace(SLOT, "a"));
-    if (parsed.origin !== new URL(url.replace(SLOT, "b")).origin) {
+    const named = url.replaceAll("{page}", "page");
+    parsed = new URL(named.replace(SLOT, "a"));
+    if (parsed.origin !== new URL(named.replace(SLOT, "b")).origin) {
       return "Put the {\u2026} parts after the server\u2019s name, not in it.";
     }
   } catch {

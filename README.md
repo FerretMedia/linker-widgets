@@ -56,7 +56,8 @@ For numbers that change by themselves, put an address in `gallery.json`:
 ```
 
 - `{username}` is a field the owner fills in. Linker sends only the fields you
-  name, and tells the owner which server gets them.
+  name, and tells the owner which server gets them. An optional field left empty
+  is sent empty; a required one is always there.
 - The server answers with JSON that has your other fields by name, like
   `{ "wins": 12 }`. The names have to match.
 - Linker's own server asks, about every 10 minutes per page. A visitor's browser

@@ -11,7 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      # The checker comes from main, so a pull request can't change its own judge.
+      # The checker comes from main, so a pull request that changes the checker is
+      # still judged by the old one. This file comes from the pull request itself:
+      # read any change outside widgets/ before trusting a green tick.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: ${{ github.event.pull_request.base.sha }}

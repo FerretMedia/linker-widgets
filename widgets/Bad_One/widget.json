@@ -1,0 +1,24 @@
+{
+	"name": "Goal",
+	"description": "A bar that fills up as you get closer to a goal.",
+	"fields": {
+		"goal": {
+			"type": "text",
+			"label": "Your goal",
+			"help": "Like: 100 km for charity.",
+			"filledBy": "owner",
+			"required": true
+		},
+		"percent": {
+			"type": "number",
+			"label": "How far you are, in %",
+			"min": 0,
+			"max": 100,
+			"filledBy": "owner",
+			"required": true
+		},
+		"note": { "type": "text", "label": "A line below it", "filledBy": "owner" },
+		"link": { "type": "link", "label": "Where people can help", "filledBy": "owner" },
+		"accent": { "type": "colour", "label": "Colour", "filledBy": "owner", "default": "#22c55e" }
+	}
+}

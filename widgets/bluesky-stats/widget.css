@@ -1,0 +1,84 @@
+.card {
+	display: grid;
+	gap: 14px;
+	box-sizing: border-box;
+	padding: 20px;
+	border-radius: var(--linker-widget-radius, 16px);
+	background: color-mix(in oklab, var(--accent) 14%, var(--linker-bg));
+	color: var(--linker-text);
+	text-align: left;
+}
+
+header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+svg {
+	flex: none;
+	width: 30px;
+	fill: var(--accent);
+}
+
+.who {
+	display: grid;
+	min-width: 0;
+}
+
+.who strong,
+.who span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.who span,
+dt {
+	font-size: 0.8rem;
+	opacity: 0.7;
+}
+
+p {
+	display: -webkit-box;
+	margin: 0;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	font-size: 0.9rem;
+	line-height: 1.45;
+}
+
+dl {
+	display: flex;
+	gap: 28px;
+	margin: 0;
+}
+
+dd {
+	margin: 0;
+	font-size: 1.5rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.2;
+}
+
+/* In a grid the widget is a tile: a box of a fixed size. Fill it, keep what fits. */
+@container (max-height: 220px) {
+	.card {
+		height: 100%;
+		padding: 14px 16px;
+		align-content: space-between;
+		overflow: hidden;
+	}
+
+	p {
+		display: none;
+	}
+}
+
+@container (max-height: 220px) and (max-width: 220px) {
+	.posts {
+		display: none;
+	}
+}

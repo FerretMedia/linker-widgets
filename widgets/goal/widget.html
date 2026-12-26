@@ -1,0 +1,9 @@
+<div class="goal" style="--percent: {{percent}}">
+	<div class="top">
+		<h3>{{goal}}</h3>
+		<strong>{{percent}}%</strong>
+	</div>
+	<div class="track" aria-hidden="true"><span class="fill"></span></div>
+	{{#if note}}<p>{{note}}</p>{{/if}}
+	{{#if link}}<a href="{{link}}">Help out</a>{{/if}}
+</div>

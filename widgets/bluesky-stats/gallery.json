@@ -1,0 +1,4 @@
+{
+	"author": "Linker",
+	"liveData": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor={actor}"
+}

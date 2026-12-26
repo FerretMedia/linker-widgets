@@ -1,0 +1,11 @@
+<div class="setup">
+	<h3>{{#if heading}}{{heading}}{{else}}My setup{{/if}}</h3>
+	<ul>
+		{{#each gear}}
+		<li>
+			{{#if use}}<small>{{use}}</small>{{/if}}
+			{{#if link}}<a href="{{link}}">{{name}}</a>{{else}}<span>{{name}}</span>{{/if}}
+		</li>
+		{{/each}}
+	</ul>
+</div>

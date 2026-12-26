@@ -1,0 +1,90 @@
+.goal {
+	display: grid;
+	gap: 12px;
+	box-sizing: border-box;
+	padding: 20px;
+	border-radius: var(--linker-widget-radius, 16px);
+	background: color-mix(in oklab, var(--linker-text) 8%, var(--linker-bg));
+	color: var(--linker-text);
+	text-align: left;
+}
+
+.top {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+h3 {
+	margin: 0;
+	font-size: 1.05rem;
+	line-height: 1.3;
+}
+
+strong {
+	font-size: 1.4rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.track {
+	height: 12px;
+	overflow: hidden;
+	border-radius: 99px;
+	background: color-mix(in oklab, var(--linker-text) 14%, transparent);
+}
+
+.fill {
+	display: block;
+	width: calc(var(--percent) * 1%);
+	height: 100%;
+	border-radius: inherit;
+	background: var(--accent);
+	animation: fill 900ms ease-out;
+}
+
+@keyframes fill {
+	from {
+		width: 0;
+	}
+}
+
+p {
+	margin: 0;
+	font-size: 0.9rem;
+	opacity: 0.75;
+}
+
+a {
+	justify-self: start;
+	color: inherit;
+	font-size: 0.9rem;
+	font-weight: 600;
+	text-decoration-color: var(--accent);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 4px;
+}
+
+/* In a grid the widget is a tile: a box of a fixed size. Fill it, keep what fits. */
+@container (max-height: 220px) {
+	.goal {
+		height: 100%;
+		padding: 14px 16px;
+		align-content: space-between;
+		overflow: hidden;
+	}
+
+	.top {
+		display: grid;
+		gap: 4px;
+	}
+
+	h3 {
+		font-size: 0.95rem;
+	}
+
+	p,
+	a {
+		display: none;
+	}
+}

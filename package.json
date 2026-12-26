@@ -1,0 +1,14 @@
+{
+	"name": "linker-widgets",
+	"private": true,
+	"type": "module",
+	"license": "MIT",
+	"scripts": {
+		"check": "node checker/cli.mjs community widgets",
+		"guide": "node checker/cli.mjs guide"
+	},
+	"dependencies": {
+		"css-tree": "^3.2.1",
+		"htmlparser2": "^10.0.0"
+	}
+}

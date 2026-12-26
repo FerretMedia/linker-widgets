@@ -1,0 +1,19 @@
+{
+	"name": "My setup",
+	"description": "The gear you use, each with a link to it.",
+	"fields": {
+		"heading": { "type": "text", "label": "Heading", "filledBy": "owner" },
+		"gear": {
+			"type": "list",
+			"label": "Gear",
+			"filledBy": "owner",
+			"required": true,
+			"maxRows": 10,
+			"columns": {
+				"name": { "type": "text", "label": "What it is", "required": true },
+				"use": { "type": "text", "label": "What you use it for" },
+				"link": { "type": "link", "label": "Link" }
+			}
+		}
+	}
+}

@@ -1,0 +1,18 @@
+{
+	"name": "Bluesky stats",
+	"description": "Your Bluesky name, bio and follower count, always up to date.",
+	"fields": {
+		"actor": {
+			"type": "text",
+			"label": "Bluesky handle",
+			"help": "Without the @, like you.bsky.social.",
+			"filledBy": "owner",
+			"required": true
+		},
+		"accent": { "type": "colour", "label": "Colour", "filledBy": "owner", "default": "#1185fe" },
+		"displayName": { "type": "text", "label": "Name" },
+		"description": { "type": "longtext", "label": "Bio" },
+		"followersCount": { "type": "number", "label": "Followers", "required": true },
+		"postsCount": { "type": "number", "label": "Posts" }
+	}
+}
